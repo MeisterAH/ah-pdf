@@ -1,6 +1,6 @@
 # AH PDF
 
-**A clean, modern PDF viewer and editor for Linux / GNOME.**
+**A clean, modern PDF viewer and editor for Linux / GNOME. made with claude code**
 
 View, annotate, sign, edit text, fill forms, rearrange pages and convert Office documents, all in one app that
 fits into the GNOME desktop. Packaged as `.deb` and AppImage.

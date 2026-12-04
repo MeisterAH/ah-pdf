@@ -1,0 +1,116 @@
+{
+  "name": "ahpdfviewer",
+  "productName": "AH PDF",
+  "version": "0.1.0",
+  "description": "Clean, modern PDF viewer and editor for GNOME",
+  "author": "Andrew <claude@hariraj.com>",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "test": "vitest run",
+    "dist": "npm run build && electron-builder --linux deb AppImage",
+    "postinstall": "node scripts/copy-pdfjs-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/dancing-script": "^5.3.0",
+    "lucide-react": "^1.61.0",
+    "mupdf": "^1.28.1",
+    "pdfjs-dist": "^6.4.299",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "cross-env": "^10.1.0",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "de.hariraj.ahpdf",
+    "productName": "AH PDF",
+    "executableName": "ahpdf",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "dist/assets/*.wasm"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Office",
+      "icon": "build/icons",
+      "synopsis": "Cleaner PDF-Viewer und -Editor",
+      "description": "Schlanker PDF-Viewer und -Editor für GNOME: Annotieren, Text bearbeiten, Seiten verwalten, Office-Dokumente anzeigen.",
+      "mimeTypes": [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/msword",
+        "application/vnd.oasis.opendocument.text",
+        "application/rtf",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.ms-excel",
+        "application/vnd.oasis.opendocument.spreadsheet",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/vnd.ms-powerpoint",
+        "application/vnd.oasis.opendocument.presentation",
+        "application/epub+zip",
+        "application/oxps",
+        "application/vnd.ms-xpsdocument",
+        "application/vnd.comicbook+zip"
+      ],
+      "desktop": {
+        "entry": {
+          "Name": "AH PDF",
+          "GenericName": "PDF-Viewer",
+          "Comment": "PDF und Dokumente ansehen und bearbeiten",
+          "Keywords": "pdf;viewer;editor;annotate;sign;docx;"
+        }
+      },
+      "syncDesktopName": true
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "recommends": [
+        "libreoffice-writer",
+        "libreoffice-calc",
+        "libreoffice-impress"
+      ]
+    }
+  },
+  "desktopName": "ahpdf.desktop",
+  "homepage": "https://hariraj.com"
+}

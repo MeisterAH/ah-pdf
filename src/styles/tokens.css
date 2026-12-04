@@ -1,0 +1,105 @@
+/* AH PDF design tokens — from the Claude Design mockups ("AH PDF Mockups", section t0). */
+:root {
+  --font-ui: "Inter Variable", Inter, Cantarell, "Adwaita Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --text-display: 600 26px/32px var(--font-ui);
+  --text-title: 600 17px/24px var(--font-ui);
+  --text-heading: 600 15px/20px var(--font-ui);
+  --text-body: 400 14px/20px var(--font-ui);
+  --text-label: 500 13.5px/18px var(--font-ui);
+  --text-caption: 400 12px/16px var(--font-ui);
+  --text-badge: 600 11px/14px var(--font-ui);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --headerbar-h: 48px;
+  --tabbar-h: 38px;
+  --banner-h: 48px;
+  --sidebar-w: 264px;
+  --control-h: 34px;
+  --control-sm-h: 30px;
+  --tool-size: 36px;
+  --icon: 16px;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --win: #fafafb;
+  --hb: #ffffff;
+  --tabbar: #f2f2f4;
+  --side: #f2f2f4;
+  --canvas: #e6e6ea;
+  --card: #ffffff;
+  --raised: #ffffff;
+  --fg: #1c1c21;
+  --fg2: #5a5a64;
+  --fg3: #8b8b95;
+  --line: rgba(28, 28, 40, 0.09);
+  --line2: rgba(28, 28, 40, 0.16);
+  --hover: rgba(28, 28, 40, 0.055);
+  --press: rgba(28, 28, 40, 0.1);
+  --wc: rgba(28, 28, 40, 0.08);
+  --accent: #3a64d8;
+  --accent-hover: #3157c4;
+  --accent-fg: #ffffff;
+  --accent-text: #2f55c0;
+  --accent-soft: rgba(58, 100, 216, 0.11);
+  --danger: #c93535;
+  --warn: #b97900;
+  --scrim: rgba(18, 18, 26, 0.32);
+  --paper: #ffffff;
+
+  --shadow-page: 0 1px 2px rgba(20, 20, 30, 0.08), 0 4px 14px rgba(20, 20, 30, 0.08);
+  --shadow-pop: 0 0 0 1px rgba(28, 28, 40, 0.07), 0 6px 20px rgba(20, 20, 30, 0.12), 0 2px 6px rgba(20, 20, 30, 0.06);
+  --shadow-dialog: 0 0 0 1px rgba(28, 28, 40, 0.06), 0 18px 48px rgba(20, 20, 30, 0.22);
+  --shadow-card: 0 1px 2px rgba(20, 20, 30, 0.06);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --win: #1e1e22;
+  --hb: #2a2a2f;
+  --tabbar: #232327;
+  --side: #232327;
+  --canvas: #141417;
+  --card: #2e2e34;
+  --raised: #37373e;
+  --fg: #f2f2f5;
+  --fg2: #a9a9b3;
+  --fg3: #777781;
+  --line: rgba(255, 255, 255, 0.07);
+  --line2: rgba(255, 255, 255, 0.13);
+  --hover: rgba(255, 255, 255, 0.065);
+  --press: rgba(255, 255, 255, 0.11);
+  --wc: rgba(255, 255, 255, 0.1);
+  --accent: #5c80eb;
+  --accent-hover: #6d8ff0;
+  --accent-fg: #ffffff;
+  --accent-text: #a0b8ff;
+  --accent-soft: rgba(92, 128, 235, 0.18);
+  --danger: #ff7b7b;
+  --warn: #f0b43c;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --paper: #ffffff;
+
+  --shadow-page: 0 1px 3px rgba(0, 0, 0, 0.5), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-dialog: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 56px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.04);
+}

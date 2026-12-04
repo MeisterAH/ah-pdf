@@ -3,7 +3,7 @@
   "productName": "AH PDF",
   "version": "0.1.0",
   "description": "Clean, modern PDF viewer and editor for GNOME",
-  "author": "Andrew <claude@hariraj.com>",
+  "author": "Andrew ",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "main": "electron/main.mjs",
@@ -112,5 +112,5 @@
     }
   },
   "desktopName": "ahpdf.desktop",
-  "homepage": "https://hariraj.com"
+  "homepage": "https://meisterah.net"
 }
